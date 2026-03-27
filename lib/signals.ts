@@ -1,0 +1,251 @@
+import { Signal } from './types';
+
+function generateHistory(baseValue: number, points: number = 30) {
+  const history = [];
+  let value = baseValue;
+  const now = Date.now();
+  for (let i = points; i >= 0; i--) {
+    value += (Math.random() - 0.45) * 12;
+    value = Math.max(-100, Math.min(100, value));
+    history.push({
+      timestamp: new Date(now - i * 24 * 60 * 60 * 1000).toISOString(),
+      value: Math.round(value),
+    });
+  }
+  return history;
+}
+
+export const MOCK_SIGNALS: Signal[] = [
+  {
+    id: 'sig_001',
+    name: 'Ambient Intelligence',
+    description: 'AI that fades into the background of everyday life — not assistants you talk to, but environments that think. The shift from reactive AI to proactive, context-aware systems embedded in physical spaces.',
+    category: 'Technology',
+    status: 'rising',
+    energy: 82,
+    momentum: 67,
+    participants: 1847,
+    createdAt: '2026-01-15T00:00:00Z',
+    updatedAt: '2026-03-27T12:00:00Z',
+    color: '#00d4ff',
+    size: 4,
+    x: 22,
+    y: 35,
+    relatedSignals: ['sig_003', 'sig_007'],
+    momentumHistory: generateHistory(40),
+    tags: ['AI', 'ambient', 'environment', 'future'],
+    creator: 'ocean_drift',
+  },
+  {
+    id: 'sig_002',
+    name: 'Post-Ownership Culture',
+    description: 'Ownership as a liability. The next generation prefers access over possession — from housing to cars to software. Not minimalism, but a fundamental restructuring of value.',
+    category: 'Culture',
+    status: 'dominant',
+    energy: 91,
+    momentum: 45,
+    participants: 3241,
+    createdAt: '2025-11-20T00:00:00Z',
+    updatedAt: '2026-03-27T08:00:00Z',
+    color: '#7c3aed',
+    size: 5,
+    x: 62,
+    y: 20,
+    relatedSignals: ['sig_005', 'sig_008'],
+    momentumHistory: generateHistory(70),
+    tags: ['ownership', 'access', 'culture', 'economics'],
+    creator: 'signal_lab',
+  },
+  {
+    id: 'sig_003',
+    name: 'Synthetic Nostalgia',
+    description: 'AI-generated memories of things that never happened. Fake vintage photos, AI-composed "lost" albums, fabricated childhood aesthetics. A cultural response to acceleration.',
+    category: 'Culture',
+    status: 'emerging',
+    energy: 44,
+    momentum: 88,
+    participants: 612,
+    createdAt: '2026-02-28T00:00:00Z',
+    updatedAt: '2026-03-26T18:00:00Z',
+    color: '#f59e0b',
+    size: 2,
+    x: 78,
+    y: 55,
+    relatedSignals: ['sig_001', 'sig_006'],
+    momentumHistory: generateHistory(-20),
+    tags: ['AI', 'nostalgia', 'culture', 'memory'],
+    creator: 'wavefront',
+  },
+  {
+    id: 'sig_004',
+    name: 'Longevity Economy',
+    description: 'Not anti-aging vanity — systemic redesign around 100-year lifespans. New career arcs, retirement models, multigenerational living, and identity formation when youth is no longer a deadline.',
+    category: 'Science',
+    status: 'rising',
+    energy: 73,
+    momentum: 52,
+    participants: 2156,
+    createdAt: '2025-12-10T00:00:00Z',
+    updatedAt: '2026-03-25T10:00:00Z',
+    color: '#10b981',
+    size: 4,
+    x: 40,
+    y: 68,
+    relatedSignals: ['sig_002', 'sig_009'],
+    momentumHistory: generateHistory(30),
+    tags: ['longevity', 'health', 'economics', 'society'],
+    creator: 'deepcurrent',
+  },
+  {
+    id: 'sig_005',
+    name: 'Quiet Protocols',
+    description: 'The backlash against productivity culture. Not laziness — intentional slowness. Slow media, quiet commerce, minimalist communication. A signal against the attention economy.',
+    category: 'Society',
+    status: 'fading',
+    energy: 28,
+    momentum: -34,
+    participants: 987,
+    createdAt: '2025-08-05T00:00:00Z',
+    updatedAt: '2026-03-20T14:00:00Z',
+    color: '#06b6d4',
+    size: 3,
+    x: 15,
+    y: 72,
+    relatedSignals: ['sig_002', 'sig_010'],
+    momentumHistory: generateHistory(60),
+    tags: ['slow', 'attention', 'culture', 'anti-productivity'],
+    creator: 'tidewatch',
+  },
+  {
+    id: 'sig_006',
+    name: 'Distributed Identity',
+    description: 'Identity no longer anchored to nation, employer, or institution. Fluid, portable, multi-contextual. The self as a protocol stack — composable, forkable, verifiable.',
+    category: 'Society',
+    status: 'rising',
+    energy: 65,
+    momentum: 71,
+    participants: 1432,
+    createdAt: '2026-01-03T00:00:00Z',
+    updatedAt: '2026-03-27T16:00:00Z',
+    color: '#8b5cf6',
+    size: 3,
+    x: 55,
+    y: 40,
+    relatedSignals: ['sig_003', 'sig_002'],
+    momentumHistory: generateHistory(10),
+    tags: ['identity', 'distributed', 'sovereignty', 'future'],
+    creator: 'signal_lab',
+  },
+  {
+    id: 'sig_007',
+    name: 'Planetary Nervous System',
+    description: 'Sensor networks, satellite meshes, and IoT converging into a real-time model of Earth. Not surveillance — a living dashboard of climate, logistics, and biological health at global scale.',
+    category: 'Technology',
+    status: 'emerging',
+    energy: 38,
+    momentum: 93,
+    participants: 421,
+    createdAt: '2026-03-01T00:00:00Z',
+    updatedAt: '2026-03-27T20:00:00Z',
+    color: '#34d399',
+    size: 2,
+    x: 85,
+    y: 30,
+    relatedSignals: ['sig_001', 'sig_004'],
+    momentumHistory: generateHistory(-50),
+    tags: ['sensors', 'earth', 'data', 'climate'],
+    creator: 'ocean_drift',
+  },
+  {
+    id: 'sig_008',
+    name: 'Friction Economics',
+    description: 'The discovery that some friction creates value. Waiting lists, slow releases, manual processes, intentional inconvenience. A counter-signal to instant gratification economies.',
+    category: 'Economics',
+    status: 'dormant',
+    energy: 12,
+    momentum: -67,
+    participants: 234,
+    createdAt: '2025-06-12T00:00:00Z',
+    updatedAt: '2026-02-10T08:00:00Z',
+    color: '#f97316',
+    size: 1,
+    x: 30,
+    y: 85,
+    relatedSignals: ['sig_002', 'sig_005'],
+    momentumHistory: generateHistory(80),
+    tags: ['economics', 'friction', 'scarcity', 'value'],
+    creator: 'tidewatch',
+  },
+  {
+    id: 'sig_009',
+    name: 'Neo-Craft Movement',
+    description: 'Physical making as a response to digital overwhelm. Not hobbyist — a serious cultural realignment toward tactile knowledge, craft skills, and locally sourced production networks.',
+    category: 'Culture',
+    status: 'rising',
+    energy: 58,
+    momentum: 41,
+    participants: 1876,
+    createdAt: '2025-10-18T00:00:00Z',
+    updatedAt: '2026-03-22T12:00:00Z',
+    color: '#a78bfa',
+    size: 3,
+    x: 70,
+    y: 75,
+    relatedSignals: ['sig_005', 'sig_004'],
+    momentumHistory: generateHistory(20),
+    tags: ['craft', 'physical', 'local', 'making'],
+    creator: 'wavefront',
+  },
+  {
+    id: 'sig_010',
+    name: 'Attention Sovereignty',
+    description: 'A growing movement to legally and technically own your own attention data. Legislation, tools, and social norms forming around the right to not be harvested.',
+    category: 'Society',
+    status: 'emerging',
+    energy: 51,
+    momentum: 79,
+    participants: 803,
+    createdAt: '2026-02-14T00:00:00Z',
+    updatedAt: '2026-03-27T10:00:00Z',
+    color: '#60a5fa',
+    size: 2,
+    x: 48,
+    y: 55,
+    relatedSignals: ['sig_005', 'sig_006'],
+    momentumHistory: generateHistory(-30),
+    tags: ['attention', 'sovereignty', 'data', 'rights'],
+    creator: 'deepcurrent',
+  },
+];
+
+export function getSignalById(id: string): Signal | undefined {
+  return MOCK_SIGNALS.find(s => s.id === id);
+}
+
+export function getRelatedSignals(signal: Signal): Signal[] {
+  return signal.relatedSignals
+    .map(id => MOCK_SIGNALS.find(s => s.id === id))
+    .filter((s): s is Signal => s !== undefined);
+}
+
+export function getStatusLabel(status: Signal['status']): string {
+  const labels = {
+    emerging: 'Emerging',
+    rising: 'Rising',
+    dominant: 'Dominant',
+    fading: 'Fading',
+    dormant: 'Dormant',
+  };
+  return labels[status];
+}
+
+export function getStatusColor(status: Signal['status']): string {
+  const colors = {
+    emerging: '#f59e0b',
+    rising: '#00d4ff',
+    dominant: '#7c3aed',
+    fading: '#6b7280',
+    dormant: '#374151',
+  };
+  return colors[status];
+}
